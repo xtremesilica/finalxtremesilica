@@ -790,6 +790,7 @@ tfoot td{font-weight:600; background:var(--grid); border-top:1px solid var(--lin
 </style>
 <link rel="stylesheet" href="marketing-dashboard.css">
 <link rel="stylesheet" href="finance-dashboard.css">
+<link rel="stylesheet" href="ip-portfolio.css">
 </head>
 <body>
 
@@ -807,11 +808,21 @@ tfoot td{font-weight:600; background:var(--grid); border-top:1px solid var(--lin
       <a href="#marketing" class="pg-link" data-page="marketing">Marketing</a>
       <a href="#finance" class="pg-link" data-page="finance">Finance</a>
       <button id="openAssignment" class="assignment-nav" type="button">Assign Project</button>
+      <a href="#ip-portfolio" class="pg-link" data-page="ip-portfolio" data-auth-hidden="true">IP Portfolio</a>
       <a href="#task-progress" class="pg-link" data-page="task-progress">Task Progress</a>
     </div>
   </div>
 </div>
 
+<div class="page" id="page-ip-portfolio" data-auth-hidden="true">
+<div class="ip-wrap"><header class="ip-head"><div><h1>IP Portfolio Management</h1><p>Engineering development, assignment and FPGA validation tracking.</p></div><button id="ip-refresh" type="button">Refresh data</button></header>
+<p id="ip-message" role="status" aria-live="polite">Open this section to retrieve live Google Sheets data.</p>
+<div id="ip-kpis" class="ip-kpis"></div>
+<section class="ip-card"><h2>Portfolio by category</h2><ul id="ip-categories"></ul></section>
+<section class="ip-card" style="margin-top:16px"><h2>IP master tracker</h2>
+<div class="ip-filters"><label>Search<input id="ip-search" type="search" placeholder="IP, employee, ID…"></label><label>Category<select id="ip-category"><option value="">All</option></select></label><label>Development status<select id="ip-status"><option value="">All</option></select></label><label>FPGA validation<select id="ip-validation"><option value="">All</option></select></label><label>Employee<select id="ip-employee"><option value="">All</option></select></label></div>
+<p id="ip-count" aria-live="polite">No records loaded</p><div class="ip-table"><table><thead><tr><th>IP ID</th><th>IP Name</th><th>Category</th><th>Assigned Employee</th><th>Development Status</th><th>FPGA Validation</th><th>Target Completion</th><th>Details</th></tr></thead><tbody id="ip-rows"></tbody></table></div></section>
+<dialog id="ip-details"><h2>IP details</h2><dl id="ip-details-list"></dl><button id="ip-close" type="button">Close</button></dialog></div></div>
 <!-- ==================== HOME PAGE ==================== -->
 <div class="page" id="page-home">
 <div class="wrap">
@@ -1547,11 +1558,12 @@ const commonScales = () => ({
 const commonLegend = () => ({ labels:{ color:C.ink2, font:{family:"'IBM Plex Mono',monospace", size:11}, boxWidth:10, boxHeight:10, padding:14 } });
 
 // ================== ROUTER ==================
-const pages = ["home","marketing","finance","task-progress"];
+const pages = ["home","marketing","finance","ip-portfolio","task-progress"];
 const SUBS = {
   home:"Project Assignment & Task Tracking",
   marketing:"Marketing & Lead-Generation Plan",
   finance:"Financial Planning & Reporting",
+  "ip-portfolio":"IP Portfolio Management",
   "task-progress":"Assigned Task Progress & Blocker Tracking"
 };
 function showPage(id){
@@ -2839,5 +2851,6 @@ if (tblRisks){
 <script src="marketing-dashboard.js?v=20261005-2"></script>
 <script src="finance-dashboard.js?v=20261005-3"></script>
 <script src="dashboard-auth.js"></script>
+<script src="ip-portfolio.js"></script>
 </body>
 </html>
