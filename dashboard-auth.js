@@ -11,7 +11,7 @@
   };
   const PERMISSIONS = {
     home: ['home:view'], marketing: ['marketing:view'], finance: ['finance:view'],
-    assignment: ['assignment:create'],
+    assignment: ['assignment:create'], ipPortfolio: ['ip_portfolio:view'],
     taskProgress: ['task_progress:view_all', 'task_progress:view_team', 'task_progress:view_self']
   };
 
@@ -107,8 +107,9 @@
     setVisibility('[data-page="marketing"],#page-marketing',hasAny(user,PERMISSIONS.marketing));
     setVisibility('[data-page="finance"],#page-finance',hasAny(user,PERMISSIONS.finance));
     setVisibility('#openAssignment',hasAny(user,PERMISSIONS.assignment));
+    setVisibility('[data-page="ip-portfolio"],#page-ip-portfolio',hasAny(user,PERMISSIONS.ipPortfolio));
     setVisibility('[data-page="task-progress"],#openTaskProgress',hasAny(user,PERMISSIONS.taskProgress));
-    const map={home:PERMISSIONS.home,marketing:PERMISSIONS.marketing,finance:PERMISSIONS.finance,'task-progress':PERMISSIONS.taskProgress};
+    const map={home:PERMISSIONS.home,marketing:PERMISSIONS.marketing,finance:PERMISSIONS.finance,'ip-portfolio':PERMISSIONS.ipPortfolio,'task-progress':PERMISSIONS.taskProgress};
     const requested=(location.hash||'#home').slice(1);
     if(map[requested]&&!hasAny(user,map[requested])){
       const first=Object.keys(map).find((page)=>document.getElementById(`page-${page}`)&&hasAny(user,map[page]));

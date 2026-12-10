@@ -1,0 +1,19 @@
+#page-ip-portfolio .ip-wrap{max-width:1440px;margin:auto;padding:24px;color:#0f172a}
+#page-ip-portfolio .ip-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+#page-ip-portfolio h1{font-size:28px;margin:0 0 6px}#page-ip-portfolio h2{font-size:16px;margin:0 0 12px}
+#page-ip-portfolio .ip-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}
+#page-ip-portfolio .ip-kpis article,#page-ip-portfolio .ip-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
+#page-ip-portfolio .ip-kpis span{display:block;color:#475569;font-size:12px}#page-ip-portfolio .ip-kpis strong{font-size:30px;display:block;margin-top:7px;color:#991b1b}
+#page-ip-portfolio .ip-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:14px 0}
+#page-ip-portfolio label{display:grid;gap:5px;font-size:12px;font-weight:600}
+#page-ip-portfolio input,#page-ip-portfolio select,#page-ip-portfolio button{font:inherit;padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#0f172a;min-width:0}
+#page-ip-portfolio button{cursor:pointer;font-weight:600}#page-ip-portfolio button:disabled{opacity:.55;cursor:wait}
+#page-ip-portfolio #ip-refresh{background:#b91c1c;color:#fff;border-color:#b91c1c}
+#page-ip-portfolio .ip-table{overflow:auto}#page-ip-portfolio table{border-collapse:collapse;width:100%;min-width:950px;font-size:13px;text-align:left}
+#page-ip-portfolio th,#page-ip-portfolio td{padding:11px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;white-space:normal}
+#page-ip-portfolio th{background:#f8fafc;color:#475569}
+#page-ip-portfolio #ip-categories{columns:3 200px;list-style:none;padding:0;margin:0;font-size:13px}#page-ip-portfolio #ip-categories li{padding:5px 0}
+#page-ip-portfolio #ip-message,#page-ip-portfolio #ip-count{font-size:13px;color:#475569;margin:10px 0}
+#page-ip-portfolio dialog{width:min(700px,90vw);max-height:85vh;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:22px;color:#0f172a;background:#fff}
+#page-ip-portfolio dialog::backdrop{background:#0f172a80}#page-ip-portfolio dl{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:10px;font-size:14px}#page-ip-portfolio dt{font-weight:600}#page-ip-portfolio dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){#page-ip-portfolio .ip-wrap{padding:12px}#page-ip-portfolio h1{font-size:22px}}
