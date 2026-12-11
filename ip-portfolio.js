@@ -2,7 +2,7 @@
 'use strict';
 const page=document.getElementById('page-ip-portfolio');if(!page)return;
 const API='https://automation.sionsemi.com/webhook/dashboard/ip-portfolio';
-const fields=[['ip_id','IP ID'],['ip_name','IP Name'],['category','IP Category'],['description','IP Description'],['version','IP Version'],['target_platform','Target Platform'],['assigned_employee','Assigned Employee'],['reporting_manager','Reporting Manager'],['start_date','Project Starting Date'],['actual_completion_date','Actual Completion Date'],['development_status','Development Status']];
+const fields=[['ip_id','IP ID'],['ip_name','IP Name'],['development_status','Development Status'],['category','IP Category'],['description','IP Description'],['version','IP Version'],['target_platform','Target Platform'],['assigned_employee','Assigned Employee'],['reporting_manager','Reporting Manager'],['start_date','Project Starting Date'],['actual_completion_date','Actual Completion Date']];
 const get=k=>page.querySelector('#ip-'+k),val=v=>String(v??'').trim();
 let rows=[],loading=false,loaded=false;
 const permitted=()=>window.xtremeDashboardAuth?.hasPermission('ip_portfolio:view')&&!!window.xtremeDashboardAuth.getToken();
@@ -11,7 +11,7 @@ function render(){
 const q=get('search').value.trim().toLowerCase(), filters=[['category','category'],['status','development_status'],['employee','assigned_employee']];
 const visible=rows.filter(r=>filters.every(([id,k])=>!get(id).value||val(r[k])===get(id).value)&&(!q||fields.some(([k])=>val(r[k]).toLowerCase().includes(q))));
 get('count').textContent=visible.length+' of '+rows.length+' records';const body=get('rows');body.replaceChildren();
-visible.forEach(r=>{const tr=document.createElement('tr');for(const k of fields.map(([k])=>k)){const td=document.createElement('td');td.textContent=val(r[k])||'Not recorded';tr.append(td);}
+visible.forEach(r=>{const tr=document.createElement('tr');for(const k of fields.map(([k])=>k)){const td=document.createElement('td');td.textContent=val(r[k])||'Not recorded';if(k==='development_status'){td.classList.add('ip-status-cell');td.dataset.status=val(r[k]);}tr.append(td);}
 const td=document.createElement('td'),button=document.createElement('button');button.type='button';button.textContent='Details';button.addEventListener('click',()=>{if(!permitted())return;const dl=get('details-list');dl.replaceChildren();fields.forEach(([key,label])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=val(r[key])||'Not recorded';dl.append(dt,dd);});get('details').showModal();});td.append(button);tr.append(td);body.append(tr);});}
 function summarize(){const cards=[['Total records',rows.length],['Completed',rows.filter(r=>r.development_status==='Completed').length],['In Progress',rows.filter(r=>r.development_status==='In Progress').length],['Status not provided',rows.filter(r=>!val(r.development_status)||r.development_status==='Not Provided').length]];
 get('kpis').replaceChildren();if(!loaded)return;cards.forEach(([label,n])=>{const article=document.createElement('article'),small=document.createElement('span'),strong=document.createElement('strong');small.textContent=label;strong.textContent=n;article.append(small,strong);get('kpis').append(article);});}
